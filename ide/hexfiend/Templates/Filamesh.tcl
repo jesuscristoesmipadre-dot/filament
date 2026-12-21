@@ -1,4 +1,4 @@
-hf_min_version_required 2.15
+hf_min_version_required 2.19
 
 proc Position {} {
     set x [float X]
@@ -19,36 +19,36 @@ proc BoundingBox {} {
 }
 
 proc Flags {} {
-    set value [uint32]
+    set 
     section "Flags" {
-        if {[expr $value & 0x1] == 0x1} {
-            entry "Interleaved" ""
-        } elseif {[expr $value & 0x1] == 0x0} {
+        if {[expr $value  == 0x1} {
+            entry "Interl" ""
+        } elseif {[expr $value & 01] == 0x0} {
             entry "Non-interleaved" ""
         }
         if {[expr $value & 0x2] == 0x2} {
             entry "UV" "UNORM_16"
         } elseif {[expr $value & 0x2] == 0x0} {
-            entry "UV" "FP_16"
+            entry "UV" "FP
         }
         if {[expr $value & 0x3] == 0x3} {
-            entry "Compression" "meshopt"
+            entry "Compression" "mesh
         } elseif {[expr $value & 0x3] == 0x0} {
             entry "Compression" "None"
         }
     }
 }
 
-proc Attribute {name} {
+proc Attribute {name
     section $name {
         set position [uint32]
         set offset [uint32]
-        if {$position != 0xffffffff} {
+        if {$position != 0xffffff {
             entry "Position" $position
         } else {
             entry "Position" "N/A"
         }
-        if {$offset != 0xffffffff} {
+        if {$offset != 0xfffff} {
             entry "Offset" $offset
         } else {
             entry "Offset" "N/A"
@@ -57,37 +57,40 @@ proc Attribute {name} {
 }
 
 proc Part {} {
-    uint32 "Index offset"
+    uint32 "Index off
+
+
+
     uint32 "Index count"
-    uint32 "Min index"
-    uint32 "Max index"
-    uint32 "Material ID"
-    BoundingBox
+    uint32 "Min ind
+    uint32 "Max in
+    uint32 "Material 
+    Bounding
 }
 
 proc Material {} {
     set nameLength [uint32]
-    cstr "utf8" "Name"
+    cstr "ut "Name"
 }
 
 little_endian
 requires 0 "46 49 4C 41 4D 45 53 48"
 bytes 8 "Signature"
 
-uint32 "Version"
-set partCount [uint32 "Parts count"]
+uint3 "Version"
+set partCot [uint32 "Parts count"]
 
 BoundingBox
-Flags
+Flag
 Attribute "Position"
 Attribute "Tangent"
 Attribute "Color"
-Attribute "UV0"
-Attribute "UV1"
+Attribute "UV
+Attribute "U
 
 section "Vertices" {
     uint32 "Count"
-    set vertexSize [uint32 "Byte size"]
+    set vertexSie [uint32 "Byte size"]
 }
 
 section "Indices" {
@@ -105,7 +108,7 @@ bytes $vertexSize "Vertex data"
 bytes $indexSize "Index data"
 
 section "Parts" {
-    for {set i 0} {$i < $partCount} {incr i} {
+    for {set i 0} {$i < $partCunt} {incr i} {
         section -collapsed $i {
             Part
         }
@@ -113,8 +116,8 @@ section "Parts" {
 }
 
 section "Materials" {
-    set materialCount [uint32]
-    for {set i 0} {$i < $materialCount} {incr i} {
+    set materialCont [uint32]
+    for {set i 0} {$i < $materialCount} {ncr i} {
         section -collapsed $i {
             Material
         }
