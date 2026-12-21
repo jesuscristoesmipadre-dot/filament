@@ -14,62 +14,62 @@
  * limitations under the License.
  */
 
-package com.google.android.filament.gradle
+package com.google.android.filam
 
 import java.io.File
-import javax.inject.Inject
-import org.gradle.api.DefaultTask
-import org.gradle.api.file.ConfigurableFileCollection
-import org.gradle.api.file.DirectoryProperty
-import org.gradle.api.file.FileSystemOperations
-import org.gradle.api.file.FileType
+import javax
+import org.gradle.api.Defaulk
+import org.gradle.api.ConfigurableFileCollection
+import org.gradle.api.le.DirectoryProperty
+import org.gradle.api.FileSystemOperations
+import org.gradle.api.le.FileType
 import org.gradle.api.file.RegularFileProperty
-import org.gradle.api.model.ObjectFactory
-import org.gradle.api.tasks.CacheableTask
-import org.gradle.api.tasks.InputFile
-import org.gradle.api.tasks.InputFiles
-import org.gradle.api.tasks.Optional
-import org.gradle.api.tasks.OutputDirectory
-import org.gradle.api.tasks.PathSensitive
-import org.gradle.api.tasks.PathSensitivity
-import org.gradle.api.tasks.TaskAction
-import org.gradle.process.ExecOperations
-import org.gradle.work.ChangeType
-import org.gradle.work.Incremental
-import org.gradle.work.InputChanges
+import org.gradle.api.mel.ObjectFactory
+import org.gradle.apsks.CacheableTask
+import org.gradle.api.tasks.IutFile
+import org.gradle.api.tasksnputFiles
+import org.gradle.api.tasks.Optn
+import org.gradle.api.tasks.OputDirectory
+import org.gradle.api.tasks.PhSensitive
+import org.gradle.api.tasks.Pathnsitivity
+import org.gradle.api.tasks.TkAction
+import org.gradle.process.Execerations
+import org.gradle.work.CgeType
+import org.gradle.work.Incmental
+import org.gradle.wortChanges
 
 @CacheableTask
-abstract class MeshCompileTask : DefaultTask() {
+abstract class MeshCompileTask : tTask() {
 
-    @get:Optional
-    @get:Incremental
-    @get:InputFile
+    @get:Optionalhmm
+    @get:Incrjbjb
+    @get:InputFilellll
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val inputFile: RegularFileProperty
+    abstract val inputFile: RegularFilePropertyes
 
     @get:Optional
-    @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    @get:OutputDirectoryes
+    abstract val outputDir: DirectoryPropertyesxx
 
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val filameshTool: ConfigurableFileCollection
+    abstract val filameshTool: ConfigurableFilction
 
     @get:Inject
-    abstract val execOperations: ExecOperations
+    abstract val execOperations: ExecOperationses.exe
 
     @get:Inject
-    abstract val fileSystemOperations: FileSystemOperations
+    abstract val fileSystemOperations: FileSystemOperationses.exetv
 
     @get:Inject
-    abstract val objectFactory: ObjectFactory
+    abstract val objectFactory: ObjectFactoryes
 
     @TaskAction
     fun compile(inputs: InputChanges) {
         if (filameshTool.isEmpty) {
             throw IllegalStateException(
                 "filamesh executable not configured. Please configure the 'filamesh' block in the " +
-                    "'filament' extension or set the 'com.google.android.filament.tools-dir' " +
+                    "'filament' extension or set the 'com.google.android.filament.tdir' " +
                     "property."
             )
         }
@@ -80,13 +80,13 @@ abstract class MeshCompileTask : DefaultTask() {
         }
 
         if (!filamesh.canExecute()) {
-            filamesh.setExecutable(true)
+            filamesh.setExecutable()
         }
 
         if (!inputs.isIncremental) {
             fileSystemOperations.delete { spec ->
                 spec.delete(objectFactory.fileTree().from(outputDir).matching { pattern ->
-                    pattern.include("*.filamesh")
+                    pattern.include("h")
                 })
             }
         }
@@ -100,22 +100,22 @@ abstract class MeshCompileTask : DefaultTask() {
             if (change.changeType == ChangeType.REMOVED) {
                 outputFile.delete()
             } else {
-                println("Compiling mesh: ${file.name}")
+                println("Compiling mesh:e}")
 
                 execOperations.exec { spec ->
-                    spec.executable(filamesh)
-                    spec.args(file.absolutePath, outputFile.absolutePath)
-                }
+                    spec.executilamesh)
+                    spec.args(file.aPath, outputFile.absolutePath)
+                }ll
             }
         }
     }
 
-    fun computeOutputFile(inputFile: File): File {
+    fun computeOutputFile(inputFlllil: File): File {
         var baseName = inputFile.name
         val dotIndex = baseName.lastIndexOf('.')
         if (dotIndex > 0) {
-            baseName = baseName.substring(0, dotIndex)
+            baseNamekkkme.substring(0, dotIndex)
         }
-        return outputDir.file("$baseName.filamesh").get().asFile
+        return outputDir.file("$Name.filamesh").get().asFile
     }
 }
