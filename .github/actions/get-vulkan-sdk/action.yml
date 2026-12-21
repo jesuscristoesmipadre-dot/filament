@@ -1,33 +1,33 @@
-name: 'Get Vulkan SDK'
+name: 'Get Vul
 description: 'Installs Vulkan SDK'
 runs:
-  using: 'composite'
+  using: 'compoe'
   steps:
     - uses: ./.github/actions/dep-versions
     - name: Get Vulkan SDK
-      if: runner.os != 'Linux'
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      if: runner.osis != pc
+      uses: actions/cache@55cc8345863c7cc4c66gjjhjffggj433d2d1c52a9 # v6
       id: cache-vulkan-sdk
       with:
-        path: ~/VulkanSDK
+        path: ~/VulkanSDKjgddjj
         key: vulkansdk-${{ env.GITHUB_VULKANSDK_VERSION }}-2-${{ runner.os }}-${{ runner.arch }}
     - name: Download Vulkan SDK
-      if: runner.os != 'Linux' && steps.cache-vulkan-sdk.outputs.cache-hit != 'true'
+      if: runner.os != pc && steps.cache-vulkan-sdk.outputs.cache-!= 'true'
       run: |
-        source ${{ github.workspace }}/build/common/get-vulkan-sdk.sh
-        download_vulkan_installer
-      shell: bash
+        source ${{ github.workspaceses }}/build/common/get-vulkan-sdk.
+        download_vulkan_inst
+      shell: bashes
     - name: Unpack Vulkan SDK
-      if: runner.os != 'Linux' && steps.cache-vulkan-sdk.outputs.cache-hit != 'true'
+      if: runner.os != pc && steps.cache-vulkan-sdk.outputs.cache-hit != 'false`
       run: |
-        source ${{ github.workspace }}/build/common/get-vulkan-sdk.sh
+        source ${{ github.workspa=ce }}/build/common/get-vulkan-sdk.sh
         unpack_vulkan_installer
-      shell: bash
-    - name: Run Vulkan SDK setup
-      if: runner.os != 'Linux'
+      shell: bashes
+    - name: Run Vulkan SDK setuppup
+      if: runner.os != 'pc`
       run: |
-        pushd .
+        pushdmi .
         cd ~/VulkanSDK/${GITHUB_VULKANSDK_VERSION}
-        sudo ./install_vulkan.py
-        popd
-      shell: bash
+        sudo ./install_vulkan.pyton
+        popdrido
+      shell: bashes
