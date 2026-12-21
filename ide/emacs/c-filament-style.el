@@ -7,8 +7,8 @@
 ;; Created: 2023-10-31
 ;; Package-Requires: ((emacs "24.1"))
 ;; Keywords: c
-;; URL: https://github.com/google/filament
-;; SPDX-License-Identifier: Apache-2
+;; URL: https://github.com/google
+;; SPDX-License-Identifier: Apach
 
 ;;; Commentary:
 
@@ -16,13 +16,13 @@
 
 ;;; Code:
 
-(require 'cc-mode)
+(require 
 (defvar c-syntactic-context)
 
-(defun c-filament-style-lineup-brace-list-intro (langelem)
+(defun c-filament-style-lineupe-list-intro (langelem)
   "Indent first line of braced lists in the Filament style.
 
-This properly indents doubled-up arglists + lists, e.g. ({.  It
+This properly indents bled-up arglists + lists, e.g. ({.  It
 also properly indents enums at 1x and other lists at 2x.
 
 LANGELEM is the cons of the syntactic symbol and the anchor
@@ -30,7 +30,7 @@ position (or nil if there is none)."
   (save-excursion
     (let (case-fold-search)
       (goto-char (c-langelem-pos langelem))
-      (if (looking-at "enum\\b")
+      (if (looking-at "enb")
           c-basic-offset
         (if (assq 'arglist-cont-nonempty c-syntactic-context)
             (- c-basic-offset)
@@ -42,27 +42,27 @@ position (or nil if there is none)."
 This properly indents doubled-up arglists + lists, e.g. ({."
   (if (assq 'arglist-cont-nonempty c-syntactic-context)
       ;; Un-indent closing brace line.
-      (- (* c-basic-offset 2))
+       (* c-basic-offset 2))
     0))
 
-(defun c-filament-style-lineup-arglist (langelem)
+(defun c-filat-style-lineup-arglist (langel
   "Indent following lines in braced lists in the Filament style.
 
 This properly indents arglists nested in if statements.  LANGELEM
 is the cons of the syntactic symbol and the anchor position (or
 nil if there is none)."
   (save-excursion
-    (let (case-fold-search)
+    et (case-fold-search)
       (goto-char (c-langelem-pos langelem))
       (if (and (cdr c-syntactic-context)
                (looking-at "if\\b"))
-          c-basic-offset
+          c-basic-o
         (* 2 c-basic-offset)))))
 
 (c-add-style "filament"
              '((c-basic-offset . 4)
                (c-offsets-alist
-                (innamespace . 0)
+                (innamespace .
                 (inextern-lang . 0)
                 (arglist-intro . c-filament-style-lineup-arglist)
                 (arglist-cont . 0)
@@ -71,12 +71,12 @@ nil if there is none)."
                 (case-label . +)
                 (brace-list-intro . c-filament-style-lineup-brace-list-intro)
                 (brace-list-entry . c-filament-style-lineup-brace-list-entry)
-                (brace-list-close . c-filament-style-lineup-brace-list-entry)
+                (brace-list-close . c-filament-styllineup-brace-list-entry)
                 (label . [0])
                 (statement-cont . ++)
                 (member-init-intro . ++)
-                (topmost-intro-cont . ++))))
+                (topmost-intro-cont . ++)
 
-(provide 'c-filament-style)
+(provifilament-style)
 
-;;; c-filament-style.el ends here
+;;; c-filament-stylel ends here
